@@ -212,7 +212,7 @@
         const cross = t[9];
         if (!cross) return;
         const [ctype, rel, tgt] = cross;
-        const shortT = (tgt || '').replace('PBB004_', 'F ');
+        const shortT = (tgt || '').replace(CONV.code + '_', 'F ');
         const txt = `↗ ${rel} → ${shortT}`;
         const bw = Math.max(66, txt.length * 6.1 + 14);
         const xc = clamp(centers[i], bw / 2 + 4, totalW - bw / 2 - 4);
@@ -363,13 +363,13 @@
         if (sp.cocon && sp.cocon.length) {
           sp.cocon.forEach(c => {
             const lbl = c.deprel ? `cocon:${c.deprel}` : 'cocon';
-            const tgt = (c.target_sent || '').replace('PBB004_', 'F ');
+            const tgt = (c.target_sent || '').replace(CONV.code + '_', 'F ');
             extraHtml += `<span class="syn-pill syn-cocon" data-open-tree="${esc(c.target_sent)}" title="Vai a ${esc(c.target_sent)} e apri albero">${esc(lbl)} → ${esc(tgt)}</span>`;
           });
         }
         if (sp.backch && sp.backch.length) {
           sp.backch.forEach(b => {
-            const tgt = (b.target_sent || '').replace('PBB004_', 'F ');
+            const tgt = (b.target_sent || '').replace(CONV.code + '_', 'F ');
             extraHtml += `<span class="syn-pill syn-bc" data-open-tree="${esc(b.target_sent)}" title="Vai a ${esc(b.target_sent)} e apri albero">bc → ${esc(tgt)}</span>`;
           });
         }
